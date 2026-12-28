@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="-x1n2M0YJO1jmFupQ8ePlhKjdknG7VgZqwc4_7HdnOM" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0b">
+<title>PUBG UC SHOP | Premium Gaming Store</title>
+<style>
+:root{--gold:#d8b45a;--gold2:#f3dc98;--bg:#090909;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#3b2d12 0,#111 34%,#080808 75%);color:#f7f3e8;font-family:Tahoma,Arial,sans-serif}
+header{border-bottom:1px solid #55451f;background:#090909dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.nav{max-width:1100px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:900;letter-spacing:1px;color:var(--gold2);font-size:20px}.brand small{display:block;color:#aaa;font-size:10px;letter-spacing:3px;margin-top:4px}
+button,select,input{font:inherit}.currency{background:#171717;color:var(--gold2);border:1px solid #705a29;padding:9px 12px;border-radius:10px}
+.hero{max-width:1100px;margin:55px auto 35px;padding:0 20px;text-align:center}
+.badge{display:inline-block;border:1px solid #6c5525;color:var(--gold2);padding:7px 14px;border-radius:30px;font-size:12px}
+h1{font-size:clamp(32px,6vw,58px);margin:20px 0 10px;color:var(--gold2);line-height:1.25}
+.hero p{color:#c7c0af;line-height:2;margin:0 auto;max-width:650px}
+.gold-line{width:90px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto}
+.wrap{max-width:1100px;margin:auto;padding:0 20px 60px}
+.section-title{text-align:center;font-size:24px;color:var(--gold2);margin:40px 0 22px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#1b1b1b,#101010);border:1px solid #493b20;border-radius:17px;padding:20px;text-align:center;box-shadow:0 10px 30px #0005;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.uc{font-size:27px;color:var(--gold2);font-weight:900;margin:12px 0 4px}.label{color:#aaa;font-size:12px}
+.price{font-size:20px;font-weight:bold;margin:15px 0;color:#fff}
+.btn{border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(135deg,#f0d78f,#b78b31);color:#17120a;font-weight:900;cursor:pointer;width:100%}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.box{max-width:720px;margin:25px auto;background:#141414;border:1px solid #55451f;border-radius:18px;padding:22px}
+label{display:block;color:var(--gold2);font-size:13px;margin:14px 0 7px}
+input,select.field{width:100%;padding:13px;background:#090909;border:1px solid #48402d;color:#fff;border-radius:10px;outline:none}
+input:focus,select.field:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.summary{background:#0b0b0b;border:1px dashed #705a29;padding:14px;border-radius:10px;margin:16px 0;line-height:2;color:#ddd}
+.note{font-size:12px;color:#aaa;line-height:1.9}.warning{color:#f2d48b;background:#2a2110;border:1px solid #6c5525;border-radius:10px;padding:12px;font-size:12px;line-height:1.9;margin-top:14px}
+footer{text-align:center;color:#777;border-top:1px solid #292319;padding:25px;font-size:12px;line-height:2}
+.toast{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#172719;border:1px solid #37623c;color:#bde9c1;line-height:1.8}
+@media(max-width:560px){.row{grid-template-columns:1fr}.hero{margin-top:35px}.nav{padding:13px 15px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand">PUBG UC SHOP<small>PREMIUM GAMING STORE</small></div>
+  <select class="currency" id="currency" aria-label="واحد پول"><option value="AFN">افغانی AFN</option><option value="USD">دالر USD</option></select>
+</div></header>
+<section class="hero">
+  <span class="badge">فروشگاه ویژه یوسی پابجی موبایل</span>
+  <h1>شارژ یوسی، ساده و مطمئن</h1>
+  <p>بسته مورد نظر خود را انتخاب کنید، آیدی پابجی را وارد نمایید و سفارش‌تان را ثبت کنید.</p>
+  <div class="gold-line"></div>
+</section>
+<main class="wrap">
+  <h2 class="section-title">بسته‌های یوسی</h2>
+  <div class="products" id="products"></div>
+  <section class="box" id="order">
+    <h2 class="section-title" style="margin:0 0 10px">ثبت سفارش</h2>
+    <form id="orderForm">
+      <div class="row">
+        <div><label for="playerId">آیدی بازیکن (Player ID)</label><input id="playerId" inputmode="numeric" placeholder="آیدی پابجی را وارد کنید" required></div>
+        <div><label for="nickname">نام داخل بازی (اختیاری)</label><input id="nickname" placeholder="نام بازیکن"></div>
+      </div>
+      <label for="package">بسته انتخاب‌شده</label>
+      <select class="field" id="package" required></select>
+      <label for="contact">شماره تماس یا واتساپ</label>
+      <input id="contact" placeholder="برای پیگیری سفارش" required>
+      <div class="summary" id="summary">لطفاً یک بسته انتخاب کنید.</div>
+      <button class="btn" type="submit">ثبت سفارش</button>
+      <div class="toast" id="toast"></div>
+      <div class="warning"><b>توجه:</b> این نسخه، نمونه اولیه فروشگاه است. پرداخت آنلاین و شارژ خودکار هنوز فعال نیست. برای فعال‌سازی واقعی باید درگاه پرداخت تأییدشده و تأمین‌کننده دارای API رسمی وصل شود. تا آن زمان هیچ پولی از مشتری دریافت نکنید.</div>
+    </form>
+  </section>
+  <p class="note" style="text-align:center">قیمت‌ها نمونه و قابل تغییر هستند. پیش از فروش، نرخ خرید، کارمزدها و شرایط تأمین‌کننده را وارد کنید.</p>
+</main>
+<footer>© PUBG UC SHOP — Premium Gaming Store<br>این فروشگاه مستقل است و وابستگی رسمی به PUBG MOBILE ندارد.</footer>
+<script>
+const packages=[
+ {uc:60,afn:75,usd:0.99},{uc:325,afn:365,usd:4.99},{uc:660,afn:730,usd:9.99},
+ {uc:1800,afn:1820,usd:24.99},{uc:3850,afn:3650,usd:49.99},{uc:8100,afn:7300,usd:99.99}
+];
+let selected=0;
+const currency=document.getElementById('currency'), products=document.getElementById('products'), pkg=document.getElementById('package');
+function money(p){return currency.value==='AFN'?p.afn.toLocaleString('en-US')+' AFN':'$'+p.usd.toFixed(2)}
+function render(){
+ products.innerHTML='';pkg.innerHTML='';
+ packages.forEach((p,i)=>{
+  const card=document.createElement('article');card.className='card';
+  card.innerHTML=`<div class="label">PUBG MOBILE</div><div class="uc">${p.uc.toLocaleString('en-US')} UC</div><div class="label">بسته یوسی</div><div class="price">${money(p)}</div><button class="btn" type="button" data-index="${i}">انتخاب بسته</button>`;
+  products.appendChild(card);
+  const opt=document.createElement('option');opt.value=i;opt.textContent=`${p.uc} UC — ${money(p)}`;pkg.appendChild(opt);
+ });
+ products.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.index);pkg.value=selected;updateSummary();document.getElementById('order').scrollIntoView({behavior:'smooth'});}));
+ pkg.value=selected;updateSummary();
+}
+function updateSummary(){const p=packages[Number(pkg.value||0)];document.getElementById('summary').innerHTML=`بسته: <b>${p.uc} UC</b><br>مبلغ نمونه: <b>${money(p)}</b><br>روش پرداخت: پس از اتصال درگاه اعلام می‌شود.`}
+currency.addEventListener('change',render);pkg.addEventListener('change',updateSummary);
+document.getElementById('orderForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const id=document.getElementById('playerId').value.trim(), contact=document.getElementById('contact').value.trim(), p=packages[Number(pkg.value)];
+ if(!/^[0-9]{5,20}$/.test(id)){alert('لطفاً آیدی عددی معتبر پابجی را وارد کنید.');return;}
+ const order={reference:'UC-'+Date.now().toString().slice(-8),playerId:id,nickname:document.getElementById('nickname').value.trim(),contact,uc:p.uc,amount:money(p),createdAt:new Date().toLocaleString()};
+ document.getElementById('toast').style.display='block';
+ document.getElementById('toast').innerHTML=`سفارش نمونه ثبت شد. شماره پیگیری: <b>${order.reference}</b><br>این سفارش فقط در همین مرورگر نمایش داده می‌شود و به فروشنده ارسال نشده است. برای ثبت واقعی باید سرور و پنل مدیریت راه‌اندازی شود.`;
+});
+render();
+</script>
+</body></html>
